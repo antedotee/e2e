@@ -157,6 +157,7 @@ export const readSemanticsFunction = <Mode extends SemanticMode, Registry extend
     widgetValue: boolean;
     contentNames: boolean;
     accnameInputs: boolean;
+    hiddenLabels: boolean;
     hiddenNames: boolean;
     placeholderNames: boolean;
     prohibitedNames: boolean;
@@ -176,6 +177,7 @@ export const readSemanticsFunction = <Mode extends SemanticMode, Registry extend
           widgetValue: false,
           contentNames: true,
           accnameInputs: false,
+          hiddenLabels: false,
           hiddenNames: true,
           placeholderNames: true,
           prohibitedNames: true,
@@ -194,6 +196,7 @@ export const readSemanticsFunction = <Mode extends SemanticMode, Registry extend
           widgetValue: true,
           contentNames: false,
           accnameInputs: true,
+          hiddenLabels: true,
           hiddenNames: false,
           placeholderNames: false,
           prohibitedNames: false,
@@ -1579,7 +1582,8 @@ export const readSemanticsFunction = <Mode extends SemanticMode, Registry extend
       })
         .replace(/\s+/g, ' ')
         .trim();
-    const readsAccname = (target: Element): boolean => accnameOnly || hasOwnName(target);
+    const readsAccname = (target: Element): boolean =>
+      accnameOnly || hasOwnName(target) || (projection.hiddenLabels && isReferenceHidden(target));
     if (labels.length > 0) {
       const joined = labels
         .filter((label) => !labels.some((outer) => outer !== label && outer.contains(label)))
